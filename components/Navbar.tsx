@@ -82,7 +82,8 @@ export default function Navbar() {
         : "text-gray-500 hover:text-gray-900 after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-gray-300 after:transition-transform after:duration-300 hover:after:scale-x-100"
     }`
 
-  // Shrink the bar and add a frosted shadow once the page is scrolled.
+  // Shrink the bar and deepen its shadow once the page is scrolled. It stays solid
+  // white so it matches the logo image's white background.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -138,7 +139,7 @@ export default function Navbar() {
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/85 shadow-md backdrop-blur-md" : "bg-white shadow-sm"
+        scrolled ? "bg-white shadow-md" : "bg-white shadow-sm"
       }`}
     >
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
