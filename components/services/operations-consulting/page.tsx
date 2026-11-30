@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const OperationsConsultingPage = () => {
   return (
-    <div className="container mx-auto py-12">
+    <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 py-12">
       <h1 className="text-3xl font-bold mb-4">Operations Consulting</h1>
       <p className="mb-4">We help businesses optimize their operations for maximum efficiency and profitability.</p>
       <p className="mb-4">
@@ -18,7 +18,7 @@ const OperationsConsultingPage = () => {
       </p>
 
       <Button className="bg-ca-orange hover:bg-ca-lightOrange text-white px-8 py-6 text-lg" asChild>
-        <Link href="/contact">Schedule a Consultation</Link>
+        <Link href="/contact">Contact Us</Link>
       </Button>
     </div>
   )

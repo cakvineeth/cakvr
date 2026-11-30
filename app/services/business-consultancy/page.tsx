@@ -33,7 +33,7 @@ export default function BusinessConsultancyServices() {
             className="object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Consultancy Services</h1>
             <p className="text-xl text-white/90 mb-8">Leveraging your business with our consultancy solutions</p>
@@ -48,7 +48,7 @@ export default function BusinessConsultancyServices() {
 
       {/* Company Name Section */}
       <section className="py-12 bg-gradient-to-r from-gray-50 to-gray-100">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-ca-darkBlue">K VINEETH REDDY & CO LLP</h2>
           <div className="w-24 h-1 bg-ca-orange mx-auto my-4"></div>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto">
@@ -58,7 +58,7 @@ export default function BusinessConsultancyServices() {
       </section>
 
       {/* Introduction Section */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Business Consultancy</h2>
@@ -76,7 +76,7 @@ export default function BusinessConsultancyServices() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <Button className="bg-ca-purple hover:bg-ca-purple/90 text-white" asChild>
-                <Link href="/contact">Schedule a Consultation</Link>
+                <Link href="/contact">Contact Us</Link>
               </Button>
               <Button variant="outline" className="border-ca-purple text-ca-purple hover:bg-ca-purple/10" asChild>
                 <Link href="/about">Learn About Our Team</Link>
@@ -136,7 +136,7 @@ export default function BusinessConsultancyServices() {
 
       {/* Services Section */}
       <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-4">Services</h2>
             <p className="text-xl text-gray-700">What we do</p>
@@ -308,7 +308,7 @@ export default function BusinessConsultancyServices() {
       </section>
 
       {/* Financial Processes Section */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">When You Make it</h2>
@@ -360,7 +360,7 @@ export default function BusinessConsultancyServices() {
 
       {/* Contact CTA Section */}
       <section className="py-16 bg-gradient-to-r from-ca-darkBlue to-ca-purple">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-6">Request for a Callback</h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto">
             Want to know more about our business consultancy services? Contact us and our team will get back to you
@@ -374,7 +374,7 @@ export default function BusinessConsultancyServices() {
 
       {/* Quick Links Section */}
       <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
           <h2 className="text-2xl font-bold text-ca-darkBlue mb-6 text-center">Quick Links</h2>
           <div className="flex flex-wrap justify-center gap-4">
             <a

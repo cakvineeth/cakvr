@@ -49,7 +49,7 @@ export default function PartnershipSection() {
       <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-indigo-100 opacity-30"></div>
       <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-orange-100 opacity-30"></div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-sm font-bold tracking-wider text-indigo-600 uppercase mb-2">LET'S WORK TOGETHER</h2>
           <h3 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">

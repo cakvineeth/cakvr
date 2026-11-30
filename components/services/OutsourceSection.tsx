@@ -135,7 +135,7 @@ const OutsourceSection = () => {
       ref={sectionRef}
       className="relative min-h-[100vh] py-20 bg-gradient-to-b from-[#1A1F35] to-[#2A2A4A] overflow-hidden"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center mb-12">
         <h2 ref={titleRef} className="text-3xl md:text-4xl font-bold text-white mb-6">
           The Guiding Hand: <span className="text-gradient-orange">Why Outsource to Us?</span>
         </h2>
@@ -257,7 +257,7 @@ const OutsourceSection = () => {
       </div>
 
       {/* Comparison table */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 mt-20">
         <div className="max-w-4xl mx-auto bg-white/5 backdrop-blur-sm rounded-lg shadow-xl overflow-hidden border border-white/10">
           <div className="grid grid-cols-2">
             <div className="bg-red-900/20 p-6 border-r border-white/10">

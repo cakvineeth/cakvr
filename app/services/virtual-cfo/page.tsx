@@ -17,12 +17,11 @@ export default function VirtualCFOPage() {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Virtual CFO Services</h1>
             <p className="text-xl md:text-2xl mb-8">
-              Virtual CFO is one of the well known practice in the industry today
+              Finance leadership for growing businesses, without a full-time CFO
             </p>
             <p className="text-lg mb-8 text-gray-100">
-              Improved efficiency, providing pleasant customer experience coupled with best practised & service
-              standards available around the world. Our skilled staff, combined with our experience ensures best Virtual
-              CFO services for your business.
+              We take ownership of your monthly closing, cash flow, MIS reporting, budgeting and compliance calendar,
+              and work with your management as part of the team.
             </p>
             <Link
               href="/contact"
@@ -119,7 +118,7 @@ export default function VirtualCFOPage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Cashflow Management</h3>
                 <p className="text-gray-600 mb-4">
                   Our outsourced CFO solutions dive deep into your processes, analyze assets and liabilities, reduce
-                  liquidity issues, enforce credit risk management, and ensure the best operational practices.
+                  liquidity issues, enforce credit risk management, and strengthen operational controls.
                 </p>
                 <ul className="space-y-2 mb-4">
                   <li className="flex items-start">
@@ -147,7 +146,7 @@ export default function VirtualCFOPage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Investor Relationship & Reporting</h3>
                 <p className="text-gray-600 mb-4">
                   Our Virtual CFOs execute a detailed analysis of your company's operations and financial statements to
-                  current and potential shareholders and provide up-to-date information as part of the best standards of
+                  current and potential shareholders and provide up-to-date information in line with good
                   corporate governance.
                 </p>
                 <ul className="space-y-2 mb-4">
@@ -342,51 +341,6 @@ export default function VirtualCFOPage() {
                   </div>
                 </div>
                 <div className="mt-4 md:mt-0 md:pl-12 md:order-1"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Success Story */}
-      <div className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-gray-100 to-gray-200 rounded-xl overflow-hidden shadow-xl">
-            <div className="md:grid md:grid-cols-2">
-              <div className="p-8 md:p-12">
-                <div className="uppercase tracking-wide text-sm text-ca-purple font-semibold mb-2">Success Story</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                  How We Helped a Tech Startup Optimize Their Finances
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  A growing tech startup was struggling with cash flow management and financial planning. Our Virtual
-                  CFO services helped them implement robust financial systems, optimize their cash flow, and secure
-                  additional funding for growth.
-                </p>
-                <div className="flex flex-wrap gap-4 mb-6">
-                  <div className="bg-white px-4 py-2 rounded-full text-ca-purple font-medium shadow-sm">
-                    40% Cost Reduction
-                  </div>
-                  <div className="bg-white px-4 py-2 rounded-full text-ca-purple font-medium shadow-sm">
-                    25% Profit Increase
-                  </div>
-                  <div className="bg-white px-4 py-2 rounded-full text-ca-purple font-medium shadow-sm">
-                    $2M in New Funding
-                  </div>
-                </div>
-                <div className="italic text-gray-600 border-l-4 border-ca-purple pl-4">
-                  "The Virtual CFO services from K Vineeth Reddy & Co LLP transformed our financial operations. We now
-                  have clarity, control, and confidence in our financial future."
-                </div>
-              </div>
-              <div className="md:h-auto">
-                <Image
-                  src="/upward-trend-infographic.png"
-                  alt="Success Story"
-                  width={800}
-                  height={600}
-                  className="w-full h-full object-cover"
-                />
               </div>
             </div>
           </div>

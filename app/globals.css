@@ -2,6 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* Shared hover lift for cards across the site */
+  .card-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl;
+  }
+
+  /* Accent text with a slowly moving purple-orange gradient */
+  .text-gradient-pan {
+    @apply animate-gradient-pan bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #ff8c38, #ffb27a, #ff8c38, #c084fc, #ff8c38);
+    background-size: 300% 100%;
+  }
+
+  /* Light sweep across a button on hover */
+  .btn-shine {
+    @apply relative overflow-hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/35 opacity-0;
+    transition: left 0.7s ease, opacity 0.2s ease;
+  }
+  .btn-shine:hover::after {
+    @apply left-[130%] opacity-100;
+  }
+
+  /* Loading placeholder behind images */
+  .shimmer-bg {
+    @apply animate-shimmer bg-gray-100;
+    background-image: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 40%, #f3f4f6 80%);
+    background-size: 200% 100%;
+  }
+
+  /* Scroll-reveal: hidden until <Reveal> marks it visible */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #6b40b0;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

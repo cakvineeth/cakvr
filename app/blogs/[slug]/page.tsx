@@ -54,8 +54,10 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {post.coverImageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.coverImageUrl} alt="" className="mb-10 max-h-[420px] w-full rounded-xl object-cover" />
+          <div className="shimmer-bg mb-10 overflow-hidden rounded-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.coverImageUrl} alt="" className="max-h-[420px] w-full object-cover" />
+          </div>
         )}
 
         <BlogContent content={post.content} />

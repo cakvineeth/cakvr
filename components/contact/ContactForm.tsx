@@ -12,16 +12,29 @@ const ContactForm = () => {
   const isInView = useInView(formRef, { once: true, amount: 0.3 })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form).entries())
     setIsSubmitting(true)
-
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setError("")
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+      const result = (await res.json().catch(() => ({}))) as { error?: string }
+      if (!res.ok) throw new Error(result.error || "We couldn't send your message right now.")
+      form.reset()
       setIsSubmitted(true)
-    }, 1500)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We couldn't send your message right now.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const formVariants = {
@@ -63,7 +76,7 @@ const ContactForm = () => {
                 </motion.div>
                 <h4 className="text-xl font-semibold text-gray-800 mb-2">Thank You!</h4>
                 <p className="text-gray-600 mb-6">
-                  Your message has been sent successfully. We'll get back to you shortly.
+                  Your message has been sent. We'll reply to the email address you gave us.
                 </p>
                 <Button
                   type="button"
@@ -83,6 +96,7 @@ const ContactForm = () => {
                     <input
                       type="text"
                       id="name"
+                      name="name"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ca-purple/20 focus:border-ca-purple transition-all duration-200 bg-white text-gray-900"
                       placeholder="John Doe"
                       required
@@ -96,6 +110,7 @@ const ContactForm = () => {
                     <input
                       type="email"
                       id="email"
+                      name="email"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ca-purple/20 focus:border-ca-purple transition-all duration-200 bg-white text-gray-900"
                       placeholder="john@example.com"
                       required
@@ -110,6 +125,7 @@ const ContactForm = () => {
                   <input
                     type="tel"
                     id="phone"
+                      name="phone"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ca-purple/20 focus:border-ca-purple transition-all duration-200 bg-white text-gray-900"
                     placeholder="+91 98765 43210"
                   />
@@ -121,6 +137,7 @@ const ContactForm = () => {
                   </label>
                   <select
                     id="service"
+                    name="service"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ca-purple/20 focus:border-ca-purple transition-all duration-200 bg-white text-gray-900 appearance-none"
                     style={{
                       backgroundImage:
@@ -132,12 +149,15 @@ const ContactForm = () => {
                     }}
                   >
                     <option value="">Select a service</option>
-                    <option value="financial-advisory">Financial Advisory</option>
-                    <option value="tax-planning">Tax Planning & Compliance</option>
-                    <option value="business-strategy">Business Strategy</option>
-                    <option value="operations-consulting">Operations Consulting</option>
-                    <option value="risk-management">Risk Management</option>
-                    <option value="other">Other Services</option>
+                    <option value="accounting">Accounting & Bookkeeping</option>
+                    <option value="audit">Audit & Assurance</option>
+                    <option value="taxation">Taxation (Income Tax / GST)</option>
+                    <option value="business-incorporation">Business Incorporation</option>
+                    <option value="secretarial-works">Secretarial & ROC Compliance</option>
+                    <option value="virtual-cfo">Virtual CFO</option>
+                    <option value="business-valuation">Business Valuation</option>
+                    <option value="business-consultancy">Business Consultancy</option>
+                    <option value="other">Other</option>
                   </select>
                 </div>
 
@@ -147,6 +167,7 @@ const ContactForm = () => {
                   </label>
                   <textarea
                     id="message"
+                      name="message"
                     rows={5}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ca-purple/20 focus:border-ca-purple transition-all duration-200 bg-white text-gray-900 resize-y"
                     placeholder="Tell us about your requirements..."
@@ -164,7 +185,8 @@ const ContactForm = () => {
                   <label htmlFor="privacy" className="ml-2 block text-sm text-gray-600">
                     I agree to the{" "}
                     <a
-                      href="#"
+                      href="/privacy-policy"
+                      target="_blank"
                       className="text-ca-purple hover:text-ca-darkBlue underline decoration-dotted underline-offset-2"
                     >
                       privacy policy
@@ -172,6 +194,26 @@ const ContactForm = () => {
                     and consent to being contacted regarding my inquiry.
                   </label>
                 </div>
+
+                {/* Honeypot for bots; hidden from people and screen readers */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="company">Company</label>
+                  <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                {error && (
+                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {error} Please email{" "}
+                    <a href="mailto:cavineeth@cakvr.com" className="font-medium underline">
+                      cavineeth@cakvr.com
+                    </a>{" "}
+                    or call{" "}
+                    <a href="tel:+918884449446" className="font-medium underline">
+                      +91 88844 49446
+                    </a>
+                    .
+                  </p>
+                )}
 
                 <div>
                   <Button

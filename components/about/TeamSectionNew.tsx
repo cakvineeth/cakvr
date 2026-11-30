@@ -10,7 +10,7 @@ const partners = [
     id: 1,
     name: "Swathi Vaka",
     position: "Partner, Chartered Accountant",
-    image: "/images/about/partner-swathi-vaka.png",
+    image: "/images/about/partner-swathi-vaka.jpg",
     expertise: [
       "Global Audit",
       "US GAAP",
@@ -19,7 +19,8 @@ const partners = [
       "Risk Assessment",
       "Regulatory Compliance",
     ],
-    linkedin: "#",
+    // Add the partner's LinkedIn profile URL to show the icon.
+    linkedin: "",
     email: "swathi@cakvr.com",
     bio: "Vaka Swathi is a Chartered Accountant and former PwC professional, bringing four years of global audit experience across diverse industries, including healthcare, manufacturing, retail, and construction.\n\nWith a strong foundation in financial analysis, risk assessment, and regulatory compliance, US GAAP, and SOX Compliance, Swathi has successfully led and contributed to audits of multinational organizations, ensuring accuracy, transparency, and adherence to industry standards while navigating complex financial landscapes and delivering strategic insights.",
     achievements: [
@@ -76,7 +77,7 @@ const TeamSectionNew = () => {
 
   return (
     <section ref={sectionRef} className="py-20 bg-ca-lightGray">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-ca-darkBlue mb-4">Our Leadership Team</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -106,12 +107,14 @@ const TeamSectionNew = () => {
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
                     <div className="flex items-center space-x-3">
-                      <a
-                        href={partners[0].linkedin}
-                        className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-ca-purple hover:text-white transition-colors"
-                      >
-                        <Linkedin size={18} />
-                      </a>
+                      {partners[0].linkedin && (
+                        <a
+                          href={partners[0].linkedin}
+                          className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-ca-purple hover:text-white transition-colors"
+                        >
+                          <Linkedin size={18} />
+                        </a>
+                      )}
                       <a
                         href={`mailto:${partners[0].email}`}
                         className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-ca-purple hover:text-white transition-colors"
@@ -334,12 +337,14 @@ const TeamSectionNew = () => {
                       ))}
 
                       <div className="flex space-x-3 mt-6">
-                        <a
-                          href={selectedPartner.linkedin}
-                          className="w-10 h-10 rounded-full bg-ca-lightGray flex items-center justify-center text-ca-darkBlue hover:bg-ca-purple hover:text-white transition-colors"
-                        >
-                          <Linkedin size={20} />
-                        </a>
+                        {selectedPartner.linkedin && (
+                          <a
+                            href={selectedPartner.linkedin}
+                            className="w-10 h-10 rounded-full bg-ca-lightGray flex items-center justify-center text-ca-darkBlue hover:bg-ca-purple hover:text-white transition-colors"
+                          >
+                            <Linkedin size={20} />
+                          </a>
+                        )}
                         <a
                           href={`mailto:${selectedPartner.email}`}
                           className="w-10 h-10 rounded-full bg-ca-lightGray flex items-center justify-center text-ca-darkBlue hover:bg-ca-purple hover:text-white transition-colors"

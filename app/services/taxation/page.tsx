@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, CheckCircle, FileText, Shield, Clock, Award } from "lucide-react"
+import { ArrowRight, CheckCircle, FileText, Shield, Clock } from "lucide-react"
 
 export const metadata = {
   title: "Taxation Services | K Vineeth Reddy & Co LLP",
@@ -21,12 +21,11 @@ export default function TaxationServices() {
             className="object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Taxation Services</h1>
             <p className="text-xl text-white/90 mb-8">
-              We help to get Solutions! Comprehensive tax solutions to keep your business compliant and up-to-date with
-              the latest tax reforms.
+              Income tax, TDS and GST compliance, planning and representation for businesses and individuals.
             </p>
           </div>
         </div>
@@ -34,7 +33,7 @@ export default function TaxationServices() {
 
       {/* Company Name Section */}
       <section className="py-10 bg-gradient-to-r from-ca-darkBlue/5 to-ca-purple/5">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-ca-darkBlue">K VINEETH REDDY & CO LLP</h2>
           <div className="w-24 h-1 bg-ca-orange mx-auto my-4"></div>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto">Expert Tax Solutions for Businesses and Individuals</p>
@@ -42,7 +41,7 @@ export default function TaxationServices() {
       </section>
 
       {/* Main Content */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Expert Tax Solutions</h2>
@@ -52,7 +51,7 @@ export default function TaxationServices() {
               multinational company, or an Indian or foreign company, every entity is subject to taxation regulations.
             </p>
             <p className="text-gray-700 mb-6">
-              As a leading consultant we keep you up to date on the latest direct & indirect tax reforms, we suggest
+              We keep you up to date on the latest direct & indirect tax reforms, we suggest
               changes to be made in the tax compliances to ensure that your firm is compliant.
             </p>
             <p className="text-gray-700">
@@ -244,58 +243,15 @@ export default function TaxationServices() {
             </div>
           </div>
         </div>
-
-        {/* Success Story */}
-        <div className="mt-16 bg-gray-50 p-8 rounded-lg">
-          <h2 className="text-3xl font-bold text-ca-darkBlue mb-8 text-center">Success Story</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-            <div className="lg:col-span-1">
-              <Image
-                src="/collaborative-tax-strategy.png"
-                alt="Tax Consultation Success"
-                width={300}
-                height={300}
-                className="rounded-lg shadow-md mx-auto"
-              />
-            </div>
-            <div className="lg:col-span-2">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-bold mb-3 text-ca-darkBlue">Tech Startup Tax Optimization</h3>
-                <p className="text-gray-700 mb-4">
-                  A growing tech startup approached us with complex tax challenges as they expanded operations. Our team
-                  implemented a comprehensive tax strategy that resulted in significant savings and improved compliance.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-4">
-                  <span className="bg-ca-orange/10 text-ca-orange px-3 py-1 rounded-full text-sm font-medium">
-                    30% Tax Savings
-                  </span>
-                  <span className="bg-ca-purple/10 text-ca-purple px-3 py-1 rounded-full text-sm font-medium">
-                    100% Compliance
-                  </span>
-                  <span className="bg-ca-darkBlue/10 text-ca-darkBlue px-3 py-1 rounded-full text-sm font-medium">
-                    Streamlined Process
-                  </span>
-                </div>
-                <div className="flex items-center">
-                  <Award className="text-ca-orange h-5 w-5 mr-2" />
-                  <span className="text-gray-700 italic">
-                    "The team's expertise saved us both money and headaches. Highly recommended!" - CEO, Tech Startup
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* CTA Section */}
       <section className="bg-ca-darkBlue/5 py-16">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Looking for Tax Help?</h2>
           <p className="text-gray-700 mb-8 max-w-3xl mx-auto">
-            Our tax consultants are capable and reliable, so if you are looking for the best services, you can
-            definitely count on us. When it comes to startups, we help them to create their tax system from the
-            beginning.
+            Whether you are an individual, a startup setting up its tax systems for the first time, or an established
+            business facing an assessment, we can help.
           </p>
           <Button className="bg-ca-orange hover:bg-ca-lightOrange text-white px-6 py-6 rounded-md" asChild>
             <Link href="/contact">
@@ -307,7 +263,7 @@ export default function TaxationServices() {
 
       {/* Quick Links */}
       <section className="py-12 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
           <h2 className="text-2xl font-bold text-ca-darkBlue mb-6 text-center">Useful Tax Resources</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             <a

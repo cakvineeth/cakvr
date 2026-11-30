@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const BusinessStrategyPage = () => {
   return (
-    <div className="container mx-auto py-12">
+    <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 py-12">
       <h1 className="text-4xl font-bold mb-6">Business Strategy</h1>
       <p className="text-lg mb-8">
         We help businesses of all sizes develop and implement effective strategies to achieve their goals. Our team of
@@ -31,7 +31,7 @@ const BusinessStrategyPage = () => {
 
       <div className="text-center">
         <Button className="bg-ca-orange hover:bg-ca-lightOrange text-white px-8 py-6 text-lg" asChild>
-          <Link href="/contact">Schedule a Consultation</Link>
+          <Link href="/contact">Contact Us</Link>
         </Button>
       </div>
     </div>

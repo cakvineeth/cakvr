@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useLayoutEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X, ChevronDown, Calculator, Link2, Database, Landmark } from "lucide-react"
@@ -17,6 +17,9 @@ export default function Navbar() {
   const [isLoginMenuOpen, setIsLoginMenuOpen] = useState(false)
   const [isMobileLoginOpen, setIsMobileLoginOpen] = useState(false)
   const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+  const desktopNavRef = useRef<HTMLDivElement>(null)
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
   const knowledgeMenuRef = useRef<HTMLDivElement>(null)
   const mobileKnowledgeRef = useRef<HTMLDivElement>(null)
   const servicesMenuRef = useRef<HTMLDivElement>(null)
@@ -70,12 +73,38 @@ export default function Navbar() {
     return pathname.startsWith("/knowledge") || pathname.startsWith("/ca-tools")
   }
 
+  // The active item is marked with `nav-active`; a single bar slides underneath it.
+  // Inactive items get an underline that grows from the centre on hover.
   const desktopNavItemClass = (active: boolean) =>
-    `inline-flex h-10 items-center border-b-2 px-1 text-sm font-medium leading-none ${
+    `relative inline-flex h-10 items-center px-1 text-sm font-medium leading-none transition-colors duration-200 ${
       active
-        ? "border-ca-purple text-gray-900"
-        : "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700"
+        ? "nav-active text-gray-900"
+        : "text-gray-500 hover:text-gray-900 after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-gray-300 after:transition-transform after:duration-300 hover:after:scale-x-100"
     }`
+
+  // Shrink the bar and add a frosted shadow once the page is scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Move the sliding underline to whichever top-level item is active.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const container = desktopNavRef.current
+      const active = container?.querySelector<HTMLElement>(".nav-active")
+      if (!container || !active) return setIndicator(null)
+      const c = container.getBoundingClientRect()
+      const a = active.getBoundingClientRect()
+      setIndicator({ left: a.left - c.left, width: a.width })
+    }
+    measure()
+    window.addEventListener("resize", measure)
+    document.fonts?.ready.then(measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [pathname])
 
   // Close menus when clicking outside
   useEffect(() => {
@@ -107,16 +136,25 @@ export default function Navbar() {
   }, [])
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
+    <nav
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-white/85 shadow-md backdrop-blur-md" : "bg-white shadow-sm"
+      }`}
+    >
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
-        <div className="flex justify-between h-20">
+        <div className={`flex justify-between transition-[height] duration-300 ${scrolled ? "h-16" : "h-20"}`}>
           <div className="flex-shrink-0 flex items-center">
             <Link href="/" className="flex items-center">
               <Logo linkWrapper={false} size="small" />
             </Link>
           </div>
           <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end">
-            <div className="flex items-center gap-5 xl:gap-8">
+            <div className="relative flex items-center gap-5 xl:gap-8" ref={desktopNavRef}>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 h-0.5 rounded-full bg-ca-purple transition-all duration-300 ease-out"
+                style={{ left: indicator?.left ?? 0, width: indicator?.width ?? 0, opacity: indicator ? 1 : 0 }}
+              />
               <Link
                 href="/"
                 className={desktopNavItemClass(isActive("/"))}
@@ -143,60 +181,60 @@ export default function Navbar() {
                 </button>
 
                 {isServicesMenuOpen && (
-                  <div className="absolute left-0 z-10 mt-2 w-56 origin-top-left bg-white border border-gray-200 divide-y divide-gray-100 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                  <div className="absolute left-0 z-10 mt-2 w-56 origin-top-left animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 bg-white border border-gray-200 divide-y divide-gray-100 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                     <div className="py-1">
                       <Link
                         href="/services/accounting"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Accounting & Bookkeeping
                       </Link>
                       <Link
                         href="/services/audit"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Audit & Assurance
                       </Link>
                       <Link
                         href="/services/taxation"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Taxation Services
                       </Link>
                       <Link
                         href="/services/business-consultancy"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Business Consultancy
                       </Link>
                       <Link
                         href="/services/business-incorporation"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Business Incorporation
                       </Link>
                       <Link
                         href="/services/secretarial-works"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Secretarial Works
                       </Link>
                       <Link
                         href="/services/virtual-cfo"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Virtual CFO
                       </Link>
                       <Link
                         href="/services/business-valuation"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsServicesMenuOpen(false)}
                       >
                         Business Valuation
@@ -219,18 +257,18 @@ export default function Navbar() {
                 </button>
 
                 {isKnowledgeMenuOpen && (
-                  <div className="absolute left-0 z-10 mt-2 w-56 origin-top-left bg-white border border-gray-200 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                  <div className="absolute left-0 z-10 mt-2 w-56 origin-top-left animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 bg-white border border-gray-200 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                     <div className="py-1">
                       <Link
                         href="/knowledge"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsKnowledgeMenuOpen(false)}
                       >
                         Knowledge Center
                       </Link>
                       <Link
                         href="/ca-tools/tax-calculator"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsKnowledgeMenuOpen(false)}
                       >
                         <Calculator className="mr-2 h-4 w-4 text-ca-purple" />
@@ -238,7 +276,7 @@ export default function Navbar() {
                       </Link>
                       <Link
                         href="/ca-tools/emi-calculator"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsKnowledgeMenuOpen(false)}
                       >
                         <Landmark className="mr-2 h-4 w-4 text-ca-purple" />
@@ -246,7 +284,7 @@ export default function Navbar() {
                       </Link>
                       <Link
                         href="/ca-tools/important-links"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsKnowledgeMenuOpen(false)}
                       >
                         <Link2 className="mr-2 h-4 w-4 text-ca-purple" />
@@ -254,7 +292,7 @@ export default function Navbar() {
                       </Link>
                       <Link
                         href="/ca-tools/ca-data"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsKnowledgeMenuOpen(false)}
                       >
                         <Database className="mr-2 h-4 w-4 text-ca-purple" />
@@ -282,7 +320,7 @@ export default function Navbar() {
               <div className="relative" ref={loginMenuRef}>
                 <button
                   onClick={toggleLoginMenu}
-                  className="inline-flex h-10 items-center gap-1 rounded-md bg-ca-purple px-4 text-sm font-medium leading-none text-white hover:bg-ca-purple/90"
+                  className="btn-shine inline-flex h-10 items-center gap-1 rounded-md bg-ca-purple px-4 text-sm font-medium leading-none text-white hover:bg-ca-purple/90"
                   aria-expanded={isLoginMenuOpen}
                 >
                   Login
@@ -290,11 +328,11 @@ export default function Navbar() {
                 </button>
 
                 {isLoginMenuOpen && (
-                  <div className="absolute right-0 z-10 mt-2 w-56 origin-top-right bg-white border border-gray-200 divide-y divide-gray-100 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                  <div className="absolute right-0 z-10 mt-2 w-56 origin-top-right animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 bg-white border border-gray-200 divide-y divide-gray-100 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                     <div className="py-1">
                       <a
                         href={MANAGER_PRO_LOGIN_URL}
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-ca-purple/5 hover:pl-5 hover:text-ca-purple"
                         onClick={() => setIsLoginMenuOpen(false)}
                       >
                         Employee/Client Login
@@ -320,7 +358,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      <div className={`${isOpen ? "block" : "hidden"} lg:hidden`}>
+      <div className={`${isOpen ? "block animate-in fade-in slide-in-from-top-2 duration-200" : "hidden"} lg:hidden`}>
         <div className="pt-2 pb-3 space-y-1">
           <Link
             href="/"
@@ -355,7 +393,7 @@ export default function Navbar() {
             </button>
 
             {isMobileServicesOpen && (
-              <div className="mt-2 space-y-1 px-2">
+              <div className="mt-2 space-y-1 px-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <Link
                   href="/services/accounting"
                   className="flex items-center pl-3 pr-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
@@ -426,7 +464,7 @@ export default function Navbar() {
             </button>
 
             {isMobileKnowledgeOpen && (
-              <div className="mt-2 space-y-1 px-2">
+              <div className="mt-2 space-y-1 px-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <Link
                   href="/knowledge"
                   className="flex items-center pl-3 pr-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
@@ -504,7 +542,7 @@ export default function Navbar() {
             </button>
 
             {isMobileLoginOpen && (
-              <div className="mt-2 space-y-1 px-2">
+              <div className="mt-2 space-y-1 px-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <a
                   href={MANAGER_PRO_LOGIN_URL}
                   className="flex items-center pl-3 pr-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"

@@ -27,7 +27,7 @@ export default function OperationsConsultingPage() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button className="bg-ca-orange hover:bg-ca-lightOrange text-white">
-                  <Link href="/contact">Schedule a Consultation</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
                 <Button variant="outline" className="border-white text-white hover:bg-white/10">
                   <Link href="/services">View All Services</Link>
@@ -138,7 +138,7 @@ export default function OperationsConsultingPage() {
             efficiency, reduce costs, and enhance overall performance.
           </p>
           <Button className="bg-ca-orange hover:bg-ca-lightOrange text-white px-8 py-6 text-lg">
-            <Link href="/contact">Schedule a Consultation</Link>
+            <Link href="/contact">Contact Us</Link>
           </Button>
         </div>
       </section>
