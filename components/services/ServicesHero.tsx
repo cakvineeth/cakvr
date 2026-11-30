@@ -111,7 +111,7 @@ const ServicesHero = () => {
       {/* Blueprint background */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-30" aria-hidden="true" />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -139,25 +139,8 @@ const ServicesHero = () => {
                 className="border-white text-white hover:bg-white/10 px-6 py-6 rounded-md flex items-center justify-center"
                 asChild
               >
-                <Link href="/contact">Schedule a Consultation</Link>
+                <Link href="/contact">Contact Us</Link>
               </Button>
-            </div>
-
-            <div className="mt-12 flex items-center space-x-4">
-              <div className="flex -space-x-4">
-                <div className="w-10 h-10 rounded-full bg-ca-purple flex items-center justify-center text-white font-bold text-sm border-2 border-white">
-                  CA
-                </div>
-                <div className="w-10 h-10 rounded-full bg-ca-orange flex items-center justify-center text-white font-bold text-sm border-2 border-white">
-                  KV
-                </div>
-                <div className="w-10 h-10 rounded-full bg-ca-purple flex items-center justify-center text-white font-bold text-sm border-2 border-white">
-                  R
-                </div>
-              </div>
-              <p className="text-sm text-white/80">
-                Trusted by <span className="font-bold text-white">750+</span> businesses across India
-              </p>
             </div>
           </motion.div>
 

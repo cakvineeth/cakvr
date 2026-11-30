@@ -21,24 +21,24 @@ export default function AccountingServices() {
             className="object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Accounting & Bookkeeping Services</h1>
             <p className="text-xl text-white/90 mb-8">
-              One of the most trusted firm for accounting & book keeping. Improved efficiency, providing pleasant
-              customer experience coupled with best practised & service standards available around the world.
+              Accurate, timely books of account for businesses of every size, maintained to Indian accounting standards
+              and ready for GST, income tax and audit.
             </p>
           </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-4">K VINEETH REDDY & CO LLP</h2>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-            Our skilled staff, combined with our experience ensures best bookkeeping & accountancy services for your
-            business.
+            Bookkeeping and accountancy handled by a qualified team, with regular reports so you always know where
+            your business stands.
           </p>
         </div>
 
@@ -278,7 +278,7 @@ export default function AccountingServices() {
 
       {/* CTA Section */}
       <section className="bg-ca-darkBlue/5 py-16">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Finance Planning, Execution & Strategy</h2>
           <p className="text-gray-700 mb-8 max-w-3xl mx-auto">
             By outsourcing your accounts, you will be afforded the convenience of having a professional team take care

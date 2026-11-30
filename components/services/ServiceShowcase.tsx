@@ -29,7 +29,7 @@ const services = [
     description:
       "Strategic tax planning and compliance services to minimize liabilities and ensure regulatory adherence.",
     image:
-      "https://images.unsplash.com/photo-1586486855514-8c633cc6fd29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     benefits: [
       "Tax optimization strategies",
       "Regulatory compliance management",
@@ -106,7 +106,7 @@ const ServiceShowcase = () => {
 
   return (
     <section className="py-20 bg-ca-lightGray">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-ca-darkBlue mb-4">Featured Services</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">

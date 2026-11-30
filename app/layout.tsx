@@ -8,18 +8,19 @@ import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from "@/components/theme-provider"
 import { DisclaimerProvider } from "@/contexts/DisclaimerContext"
 import PageWrapper from "./page-wrapper"
+import ScrollProgress from "@/components/motion/ScrollProgress"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "K Vineeth Reddy & Co LLP - Chartered Accountants",
-  description: "Finance, Business and Brand Consulting firm addressing clients across NorthEast",
+  description: "Chartered Accountants in Bengaluru providing audit, taxation, GST, accounting, compliance and advisory services to businesses and individuals across India.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
     title: "K Vineeth Reddy & Co LLP - Chartered Accountants",
-    description: "Finance, Business and Brand Consulting firm addressing clients across NorthEast",
+    description: "Chartered Accountants in Bengaluru providing audit, taxation, GST, accounting, compliance and advisory services to businesses and individuals across India.",
     url: "https://cakvr.com",
     siteName: "K Vineeth Reddy & Co LLP",
     locale: "en_US",
@@ -45,6 +46,7 @@ export default function RootLayout({
           <DisclaimerProvider>
             <PageWrapper>
               <div className="min-h-screen flex flex-col">
+                <ScrollProgress />
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />

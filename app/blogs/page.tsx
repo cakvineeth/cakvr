@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { BookOpen, Calendar, Clock } from "lucide-react"
-import { formatBlogDate, getPublishedBlogs } from "@/lib/blogs"
+import { BookOpen } from "lucide-react"
+import BlogCard from "@/components/blog/BlogCard"
+import { getPublishedBlogs } from "@/lib/blogs"
 
 export const metadata: Metadata = {
   title: "Blogs | K Vineeth Reddy & Co LLP",
@@ -60,38 +61,7 @@ export default async function BlogsPage({
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blogs/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md"
-              >
-                {post.coverImageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={post.coverImageUrl} alt="" className="h-44 w-full object-cover" />
-                ) : (
-                  <div className="flex h-44 items-center justify-center bg-gradient-to-br from-ca-darkBlue to-ca-purple">
-                    <BookOpen className="h-10 w-10 text-white/60" />
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-5">
-                  <span className="mb-2 text-xs font-semibold uppercase tracking-wide text-ca-purple">{post.category}</span>
-                  <h2 className="mb-2 text-lg font-bold leading-snug text-ca-darkBlue group-hover:text-ca-purple">
-                    {post.title}
-                  </h2>
-                  <p className="mb-4 line-clamp-3 flex-1 text-sm text-gray-600">{post.excerpt}</p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {formatBlogDate(post.publishedAt)}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      {post.readMinutes} min read
-                    </span>
-                    <span>by {post.authorName}</span>
-                  </div>
-                </div>
-              </Link>
+              <BlogCard key={post.id} post={post} />
             ))}
           </div>
         )}

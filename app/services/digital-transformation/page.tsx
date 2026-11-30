@@ -150,7 +150,7 @@ export default function DigitalTransformationPage() {
             <div className="bg-gradient-to-br from-purple-600 to-blue-700 rounded-xl p-8 text-white shadow-lg">
               <h3 className="text-xl font-bold mb-4">Ready to Transform?</h3>
               <p className="mb-6">
-                Schedule a consultation with our digital transformation experts to discuss your needs.
+                Contact Us with our digital transformation experts to discuss your needs.
               </p>
               <Link
                 href="/contact"
@@ -233,7 +233,7 @@ export default function DigitalTransformationPage() {
             href="/contact"
             className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-purple-900 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-colors duration-200"
           >
-            Schedule a Consultation
+            Contact Us
             <ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </div>

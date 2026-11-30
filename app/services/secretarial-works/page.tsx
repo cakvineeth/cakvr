@@ -21,7 +21,7 @@ export default function SecretarialWorksServices() {
             className="object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Secretarial Works</h1>
             <p className="text-xl text-white/90 mb-8">
@@ -32,7 +32,7 @@ export default function SecretarialWorksServices() {
       </section>
 
       {/* Main Content */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">One-Stop Secretarial Solutions</h2>
@@ -192,7 +192,7 @@ export default function SecretarialWorksServices() {
 
       {/* CTA Section */}
       <section className="bg-ca-darkBlue/5 py-16">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Focus on Your Core Business</h2>
           <p className="text-gray-700 mb-8 max-w-3xl mx-auto">
             Let us handle your secretarial and compliance requirements while you focus on growing your business. Our

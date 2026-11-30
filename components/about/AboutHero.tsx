@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import { CheckCircle, ArrowRight } from "lucide-react"
+import CountUp from "@/components/motion/CountUp"
 
 const AboutHero = () => {
   const sectionRef = useRef<HTMLElement>(null)
@@ -70,7 +71,7 @@ const AboutHero = () => {
         ))}
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -100,9 +101,9 @@ const AboutHero = () => {
 
             <div className="space-y-4 mb-8">
               {[
-                "Expert team with diverse industry experience",
+                "Partner-led team with diverse industry experience",
                 "Tailored solutions for complex financial challenges",
-                "Proven track record of client success",
+                "Qualified Chartered Accountants, including FCA, DISA and FAFD",
               ].map((item, index) => (
                 <div key={index} className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-ca-orange mr-3 flex-shrink-0 mt-0.5" />
@@ -130,23 +131,23 @@ const AboutHero = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
               <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 hover:shadow-lg hover:shadow-ca-purple/5 group">
                 <div className="text-3xl font-bold bg-gradient-to-r from-ca-orange to-ca-purple bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  12+
+                  <CountUp to={12} suffix="+" />
                 </div>
                 <div className="text-white/80">Professional Tie-Ups</div>
               </div>
 
               <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 hover:shadow-lg hover:shadow-ca-purple/5 group">
                 <div className="text-3xl font-bold bg-gradient-to-r from-ca-orange to-ca-purple bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  7+
+                  <CountUp to={10} suffix="+" />
                 </div>
-                <div className="text-white/80">Expert Team Members</div>
+                <div className="text-white/80">Team Members</div>
               </div>
 
               <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 hover:shadow-lg hover:shadow-ca-purple/5 group">
                 <div className="text-3xl font-bold bg-gradient-to-r from-ca-orange to-ca-purple bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  750+
+                  <CountUp to={1000} suffix="+" />
                 </div>
-                <div className="text-white/80">Satisfied Clients</div>
+                <div className="text-white/80">Clients</div>
               </div>
             </div>
           </motion.div>

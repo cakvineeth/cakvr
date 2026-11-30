@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 import Image from "next/image"
-import { Linkedin, Mail, Phone, ChevronDown, ChevronUp } from "lucide-react"
+import { Mail, Phone, ChevronDown, ChevronUp } from "lucide-react"
 
 const FounderProfile = () => {
   const sectionRef = useRef(null)
@@ -12,7 +12,7 @@ const FounderProfile = () => {
 
   return (
     <section ref={sectionRef} className="py-24 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         {/* Section Header */}
         <div className="text-center mb-20">
           <h2 className="text-3xl md:text-5xl font-bold text-ca-darkBlue mb-6">Leadership</h2>
@@ -34,7 +34,7 @@ const FounderProfile = () => {
               {/* Changed from gradient background to white background */}
               <div className="absolute inset-0 bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100">
                 <Image
-                  src="/images/founder-vineeth-reddy.png"
+                  src="/images/founder-vineeth-reddy.jpg"
                   alt="K Vineeth Reddy - Founder"
                   fill
                   className="object-contain p-8 opacity-100"
@@ -49,13 +49,6 @@ const FounderProfile = () => {
                   <p className="text-ca-orange font-medium text-lg mb-6">Founder & Managing Partner</p>
 
                   <div className="flex space-x-4 mb-6">
-                    <a
-                      href="#"
-                      className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-ca-purple transition-all duration-300"
-                      aria-label="LinkedIn Profile"
-                    >
-                      <Linkedin size={18} />
-                    </a>
                     <a
                       href="mailto:vineeth@cakvr.com"
                       className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-ca-purple transition-all duration-300"

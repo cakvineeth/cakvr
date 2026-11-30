@@ -73,7 +73,7 @@ const ExpertiseSection = () => {
 
   return (
     <section ref={sectionRef} className="py-20 bg-ca-lightGray">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-ca-darkBlue mb-4">Our Areas of Expertise</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -189,7 +189,7 @@ const ExpertiseSection = () => {
                   <div className="absolute top-1/4 right-0 transform translate-x-1/2">
                     <div className="w-20 h-20 rounded-full bg-ca-orange/20 backdrop-blur-sm flex items-center justify-center">
                       <div className="text-center">
-                        <div className="text-xl font-bold text-white">7+</div>
+                        <div className="text-xl font-bold text-white">10+</div>
                         <div className="text-xs text-white/80">Expert Team</div>
                       </div>
                     </div>
@@ -198,7 +198,7 @@ const ExpertiseSection = () => {
                   <div className="absolute bottom-1/4 left-0 transform -translate-x-1/2">
                     <div className="w-20 h-20 rounded-full bg-ca-purple/20 backdrop-blur-sm flex items-center justify-center">
                       <div className="text-center">
-                        <div className="text-xl font-bold text-white">750+</div>
+                        <div className="text-xl font-bold text-white">1000+</div>
                         <div className="text-xs text-white/80">Clients</div>
                       </div>
                     </div>

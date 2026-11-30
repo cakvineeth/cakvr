@@ -120,7 +120,7 @@ const CornerstoneSection = () => {
 
   return (
     <section ref={sectionRef} className="relative min-h-[100vh] py-20 bg-gradient-to-b from-[#2A2A4A] to-[#1A1F35]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 ref={titleRef} className="text-3xl md:text-4xl font-bold text-white mb-6">

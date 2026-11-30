@@ -24,13 +24,13 @@ export default function AuditServices() {
       <section className="relative bg-gradient-to-r from-ca-darkBlue to-ca-purple py-20">
         <div className="absolute inset-0 opacity-20">
           <Image
-            src="https://images.unsplash.com/photo-1586486855514-8c633cc6fd29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80"
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80"
             alt="Audit Background"
             fill
             className="object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Catalyst in Reshaping Your Business</h1>
             <p className="text-xl text-white/90 mb-8">
@@ -42,14 +42,14 @@ export default function AuditServices() {
 
       {/* Company Name Section */}
       <section className="py-12 bg-gradient-to-r from-ca-lightBlue/10 to-ca-purple/10">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-ca-darkBlue">Audit & Assurance Services</h2>
           <div className="w-24 h-1 bg-ca-orange mx-auto my-6"></div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-16 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Professional Audit Expertise</h2>
@@ -225,7 +225,7 @@ export default function AuditServices() {
 
       {/* Case Study Section */}
       <section className="py-16 bg-gradient-to-r from-ca-lightBlue/10 to-ca-purple/10">
-        <div className="container mx-auto px-4">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-8 text-center">Success Stories</h2>
           <div className="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row gap-8 items-center">
@@ -260,7 +260,7 @@ export default function AuditServices() {
 
       {/* CTA Section */}
       <section className="bg-ca-darkBlue/5 py-16">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 text-center">
           <h2 className="text-3xl font-bold text-ca-darkBlue mb-6">Get In Touch Now!</h2>
           <p className="text-gray-700 mb-8 max-w-3xl mx-auto">
             One-stop-solution for all your legal, statutory, and taxation needs. Our competent team of experts have a

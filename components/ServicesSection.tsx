@@ -22,6 +22,7 @@ import {
   UserCheck,
   ArrowRight,
 } from "lucide-react"
+import Reveal from "@/components/motion/Reveal"
 
 // Service categories with icons
 const serviceCategories = [
@@ -161,7 +162,7 @@ const ServicesSection = () => {
 
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 xl:mb-16">
+        <Reveal className="text-center max-w-3xl mx-auto mb-12 xl:mb-16">
           <div className="inline-flex items-center px-4 py-1 bg-ca-orange/10 rounded-full text-ca-orange text-sm font-medium mb-4">
             <span className="mr-2">✦</span>
             OUR EXPERTISE
@@ -174,7 +175,7 @@ const ServicesSection = () => {
             Our suite of services is designed to help businesses thrive by addressing critical strategic, financial, and
             operational needs.
           </p>
-        </div>
+        </Reveal>
 
         {/* Service category tabs */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -182,10 +183,10 @@ const ServicesSection = () => {
             <button
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
-              className={`flex items-center px-6 py-3 rounded-full transition-all ${
+              className={`flex items-center px-6 py-3 rounded-full transition-all duration-300 ${
                 activeCategory === category.id
                   ? "bg-gradient-to-r " + category.color + " text-white shadow-lg scale-105"
-                  : "bg-white text-gray-700 border border-gray-200 hover:border-gray-300 shadow-sm"
+                  : "bg-white text-gray-700 border border-gray-200 hover:border-gray-300 hover:-translate-y-0.5 hover:shadow-md shadow-sm"
               }`}
             >
               <category.icon
@@ -198,7 +199,7 @@ const ServicesSection = () => {
 
         {/* Active category description */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-gray-700 text-lg">
+          <p key={activeCategory} className="animate-fade-up text-gray-700 text-lg">
             {serviceCategories.find((cat) => cat.id === activeCategory)?.description}
           </p>
         </div>
@@ -207,11 +208,12 @@ const ServicesSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8 mb-16">
           {activeServices.map((service, index) => (
             <div
-              key={index}
-              className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 transition-all hover:shadow-xl hover:border-gray-200 group"
+              key={`${activeCategory}-${service.name}`}
+              className="animate-fade-up card-lift bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:border-gray-200 group"
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               <div
-                className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-all group-hover:scale-110 bg-gradient-to-r ${
+                className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 bg-gradient-to-r ${
                   activeCategory === "compliance"
                     ? "from-green-500 to-teal-600"
                     : activeCategory === "strategic"
@@ -232,11 +234,11 @@ const ServicesSection = () => {
         {/* CTA */}
         <div className="text-center">
           <Button
-            className="bg-ca-purple hover:bg-ca-lightPurple text-white px-8 py-3 rounded-full shadow-lg transition-all hover:shadow-xl"
+            className="btn-shine group bg-ca-purple hover:bg-ca-lightPurple text-white px-8 py-3 rounded-full shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
             asChild
           >
             <Link href="/services">
-              Explore All Services <ArrowRight className="ml-2 h-5 w-5" />
+              Explore All Services <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
         </div>

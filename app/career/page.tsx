@@ -12,7 +12,7 @@ export default function Career() {
         </div>
         <div className="prose max-w-none">
           <p className="text-lg mb-6">
-            Join our team of dedicated professionals at CAKVR Business Advisors. We're always looking for talented
+            Join our team of dedicated professionals at K Vineeth Reddy & Co LLP. We're always looking for talented
             individuals who are passionate about making a difference in the business world.
           </p>
           <h2 className="text-2xl font-bold mt-8 mb-4">Current Openings</h2>

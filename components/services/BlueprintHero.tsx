@@ -226,7 +226,7 @@ const BlueprintHero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20 mt-32">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-20 mt-32">
         <div className="max-w-3xl mx-auto text-center text-white">
           <h1 ref={titleRef} className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 opacity-0 text-gradient">
             The Blueprint of Your Vision

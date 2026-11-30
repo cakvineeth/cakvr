@@ -13,7 +13,7 @@ const ServicesContact = () => {
     <section ref={sectionRef} className="py-20 bg-white relative overflow-hidden">
       <div className="absolute inset-0 bg-[url('/images/services/pattern-bg.svg')] opacity-5"></div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}

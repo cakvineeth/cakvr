@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight, ExternalLink } from "lucide-react"
+import { Phone, Mail, MapPin, Linkedin, Instagram, ArrowRight, ExternalLink } from "lucide-react"
 import Logo from "./Logo"
 
 const Footer = () => {
@@ -14,82 +14,67 @@ const Footer = () => {
               <Logo variant="light" size="medium" />
             </div>
             <p className="text-gray-300 mb-6">
-              K Vineeth Reddy & Co LLP, Chartered Accountants, led by CA K Vineeth Reddy, partners with C-suite
-              executives to advance their businesses and improve ROI through strategic initiatives, financial
-              management, and operational excellence.
+              K Vineeth Reddy & Co LLP is a firm of Chartered Accountants in Bengaluru providing audit, taxation,
+              accounting, compliance and advisory services to businesses and individuals.
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://facebook.com"
+                href="https://www.instagram.com/kvineethreddyandco/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-gray-300 hover:text-ca-orange transition-all duration-300 hover:-translate-y-1 hover:scale-110 inline-block"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
+              <a
+                href="https://in.linkedin.com/company/k-vineeth-reddy-co"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-ca-orange transition-all duration-300 hover:-translate-y-1 hover:scale-110 inline-block"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
             </div>
           </div>
 
-          {/* Rest of the footer content remains the same */}
           <div>
             <h3 className="text-lg font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Home
+                <Link href="/" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> About Us
+                <Link href="/about" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> About Us
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Services
+                <Link href="/services" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Services
                 </Link>
               </li>
               <li>
-                <Link href="/knowledge" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Knowledge Center
+                <Link href="/knowledge" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Knowledge Center
                 </Link>
               </li>
               <li>
-                <Link href="/career" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Career
+                <Link href="/blogs" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Blogs
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Contact Us
+                <Link href="/career" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Career
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Contact Us
                 </Link>
               </li>
             </ul>
@@ -99,34 +84,43 @@ const Footer = () => {
             <h3 className="text-lg font-bold mb-4">Services</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/services/business-strategy" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Business Strategy
+                <Link href="/services/accounting" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Accounting & Bookkeeping
                 </Link>
               </li>
               <li>
-                <Link href="/services/financial-advisory" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Financial Advisory
+                <Link href="/services/audit" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Audit & Assurance
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/operations-consulting"
-                  className="text-gray-300 hover:text-white flex items-center"
-                >
-                  <ArrowRight className="h-4 w-4 mr-2" /> Operations Consulting
+                <Link href="/services/taxation" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Taxation Services
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/business-incorporation"
-                  className="text-gray-300 hover:text-white flex items-center"
-                >
-                  <ArrowRight className="h-4 w-4 mr-2" /> Business Incorporation
+                <Link href="/services/business-consultancy" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Business Consultancy
                 </Link>
               </li>
               <li>
-                <Link href="/services/virtual-cfo" className="text-gray-300 hover:text-white flex items-center">
-                  <ArrowRight className="h-4 w-4 mr-2" /> Virtual CFO
+                <Link href="/services/business-incorporation" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Business Incorporation
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/secretarial-works" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Secretarial Works
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/virtual-cfo" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Virtual CFO
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/business-valuation" className="group text-gray-300 hover:text-white flex items-center transition-all duration-300 hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-colors duration-300 group-hover:text-ca-orange" /> Business Valuation
                 </Link>
               </li>
             </ul>
@@ -185,12 +179,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link href="/terms-of-service" className="hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookie-policy" className="hover:text-white transition-colors">
-                  Cookie Policy
+                  Terms of Use
                 </Link>
               </li>
             </ul>
