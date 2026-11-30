@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "CA Tools - ASK Consulting",
+  title: "CA Tools | K Vineeth Reddy & Co LLP",
   description: "Essential tools and resources for Chartered Accountants in India",
 }
 
