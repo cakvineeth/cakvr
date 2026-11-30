@@ -63,7 +63,7 @@ const TAX_CONFIG: Record<AssessmentYear, TaxConfig> = {
   },
   "2027-28": {
     financialYear: "2026-27",
-    note: "FY 2026-27 / AY 2027-28 uses the same slab structure currently applicable after Budget 2026.",
+    note: "Budget 2026 kept the FY 2025-26 rates and slabs unchanged for FY 2026-27 (tax year 2026-27 under the Income-tax Act, 2025).",
     regimes: {
       old: {
         label: "Old Regime",
@@ -125,15 +125,54 @@ const calculateSlabTax = (taxableIncome: number, slabs: Slab[]) => {
   return { tax, breakup }
 }
 
+// Surcharge on total income for individuals. The new regime caps it at 25%.
+const SURCHARGE_BANDS: Record<Regime, { above: number; rate: number }[]> = {
+  old: [
+    { above: 5000000, rate: 0.1 },
+    { above: 10000000, rate: 0.15 },
+    { above: 20000000, rate: 0.25 },
+    { above: 50000000, rate: 0.37 },
+  ],
+  new: [
+    { above: 5000000, rate: 0.1 },
+    { above: 10000000, rate: 0.15 },
+    { above: 20000000, rate: 0.25 },
+  ],
+}
+
+// Surcharge with marginal relief: tax + surcharge may not exceed the tax + surcharge
+// payable at the band threshold by more than the income above that threshold.
+const calculateSurcharge = (taxableIncome: number, tax: number, slabs: Slab[], regime: Regime) => {
+  const bands = SURCHARGE_BANDS[regime]
+  let bandIndex = -1
+  bands.forEach((band, i) => {
+    if (taxableIncome > band.above) bandIndex = i
+  })
+  if (bandIndex === -1) return { surcharge: 0, marginalRelief: 0 }
+
+  const { above, rate } = bands[bandIndex]
+  const surcharge = tax * rate
+  const rateAtThreshold = bandIndex > 0 ? bands[bandIndex - 1].rate : 0
+  const taxAtThreshold = calculateSlabTax(above, slabs).tax * (1 + rateAtThreshold)
+  const ceiling = taxAtThreshold + (taxableIncome - above)
+  const marginalRelief = Math.max(tax + surcharge - ceiling, 0)
+  return { surcharge: surcharge - marginalRelief, marginalRelief }
+}
+
+// Sections 288A / 288B: income and tax are rounded to the nearest ₹10.
+const roundToTen = (value: number) => Math.round(value / 10) * 10
+
 const calculateTax = (
   annualIncome: number,
   assessmentYear: AssessmentYear,
   regime: Regime,
   oldRegimeDeductions: number,
+  hasSalaryIncome: boolean,
 ) => {
   const config = TAX_CONFIG[assessmentYear].regimes[regime]
-  const deductions = config.standardDeduction + (regime === "old" ? oldRegimeDeductions : 0)
-  const taxableIncome = Math.max(annualIncome - deductions, 0)
+  const standardDeduction = hasSalaryIncome ? Math.min(config.standardDeduction, annualIncome) : 0
+  const deductions = standardDeduction + (regime === "old" ? oldRegimeDeductions : 0)
+  const taxableIncome = roundToTen(Math.max(annualIncome - deductions, 0))
   const slabResult = calculateSlabTax(taxableIncome, config.slabs)
   const taxBeforeRebate = slabResult.tax
   let rebate = taxableIncome <= config.rebateLimit ? Math.min(taxBeforeRebate, config.rebateAmount) : 0
@@ -148,22 +187,27 @@ const calculateTax = (
     }
   }
 
-  const cess = taxAfterRebate * 0.04
+  const { surcharge, marginalRelief } = calculateSurcharge(taxableIncome, taxAfterRebate, config.slabs, regime)
+  const cess = (taxAfterRebate + surcharge) * 0.04
 
   return {
     taxableIncome: Math.round(taxableIncome),
     deductions: Math.round(deductions),
+    standardDeduction,
     taxBeforeRebate: Math.round(taxBeforeRebate),
     rebate: Math.round(rebate),
     taxAfterRebate: Math.round(taxAfterRebate),
+    surcharge: Math.round(surcharge),
+    surchargeRelief: Math.round(marginalRelief),
     cess: Math.round(cess),
-    total: Math.round(taxAfterRebate + cess),
+    total: roundToTen(taxAfterRebate + surcharge + cess),
     breakup: slabResult.breakup,
   }
 }
 
 export default function TaxCalculatorPage() {
-  const [assessmentYear, setAssessmentYear] = useState<AssessmentYear>("2026-27")
+  const [assessmentYear, setAssessmentYear] = useState<AssessmentYear>("2027-28")
+  const [hasSalaryIncome, setHasSalaryIncome] = useState(true)
   const [regime, setRegime] = useState<Regime>("new")
   const [income, setIncome] = useState<number | "">(1200000)
   const [section80C, setSection80C] = useState<number | "">(0)
@@ -182,16 +226,16 @@ export default function TaxCalculatorPage() {
     (Number(otherDeductions) || 0)
 
   const selectedResult = useMemo(
-    () => calculateTax(annualIncome, assessmentYear, regime, oldRegimeDeductions),
-    [annualIncome, assessmentYear, oldRegimeDeductions, regime],
+    () => calculateTax(annualIncome, assessmentYear, regime, oldRegimeDeductions, hasSalaryIncome),
+    [annualIncome, assessmentYear, oldRegimeDeductions, regime, hasSalaryIncome],
   )
 
   const comparison = useMemo(
     () => ({
-      new: calculateTax(annualIncome, assessmentYear, "new", oldRegimeDeductions),
-      old: calculateTax(annualIncome, assessmentYear, "old", oldRegimeDeductions),
+      new: calculateTax(annualIncome, assessmentYear, "new", oldRegimeDeductions, hasSalaryIncome),
+      old: calculateTax(annualIncome, assessmentYear, "old", oldRegimeDeductions, hasSalaryIncome),
     }),
-    [annualIncome, assessmentYear, oldRegimeDeductions],
+    [annualIncome, assessmentYear, oldRegimeDeductions, hasSalaryIncome],
   )
 
   const currentConfig = TAX_CONFIG[assessmentYear]
@@ -217,7 +261,7 @@ export default function TaxCalculatorPage() {
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Income Tax Calculator</h1>
         <p className="text-gray-600">
-          Calculate tax for AY 2026-27 and AY 2027-28 under both old and new regimes.
+          Calculate and compare income tax under the old and new regimes for FY 2026-27 and FY 2025-26.
         </p>
       </div>
 
@@ -241,8 +285,8 @@ export default function TaxCalculatorPage() {
                 }}
                 className={inputClass}
               >
+                <option value="2027-28">AY 2027-28 (FY 2026-27, current year)</option>
                 <option value="2026-27">AY 2026-27 (FY 2025-26)</option>
-                <option value="2027-28">AY 2027-28 (FY 2026-27)</option>
               </select>
             </div>
 
@@ -280,11 +324,25 @@ export default function TaxCalculatorPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border bg-gray-50 p-4">
-              <p className="text-sm font-medium text-gray-700">Standard Deduction</p>
-              <p className="text-lg font-bold text-ca-purple">{formatCurrency(selectedRegimeConfig.standardDeduction)}</p>
-              <p className="text-xs text-gray-500 mt-1">Applied automatically for salaried/pension income estimation.</p>
-            </div>
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-gray-50 p-4">
+              <input
+                type="checkbox"
+                checked={hasSalaryIncome}
+                onChange={(event) => {
+                  setHasSalaryIncome(event.target.checked)
+                  setShowResults(false)
+                }}
+                className="mt-1 h-4 w-4 accent-ca-purple"
+              />
+              <span>
+                <span className="block text-sm font-medium text-gray-700">Income includes salary or pension</span>
+                <span className="block text-xs text-gray-500 mt-0.5">
+                  Applies the standard deduction of{" "}
+                  <span className="font-semibold text-ca-purple">{formatCurrency(selectedRegimeConfig.standardDeduction)}</span>.
+                  Untick for business or professional income only.
+                </span>
+              </span>
+            </label>
 
             {regime === "old" && (
               <div className="space-y-4 border-t pt-5">
@@ -294,8 +352,9 @@ export default function TaxCalculatorPage() {
                   <input type="number" min="0" value={section80C} onChange={setNumericValue(setSection80C, 150000)} className={inputClass} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Section 80D</label>
-                  <input type="number" min="0" value={section80D} onChange={setNumericValue(setSection80D)} className={inputClass} />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Section 80D (max ₹75,000)</label>
+                  <input type="number" min="0" value={section80D} onChange={setNumericValue(setSection80D, 75000)} className={inputClass} />
+                  <p className="text-xs text-gray-500 mt-1">Up to ₹25,000 for self and family, plus up to ₹50,000 for senior-citizen parents.</p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">HRA Exemption</label>
@@ -351,8 +410,8 @@ export default function TaxCalculatorPage() {
                     <p className="text-xl font-bold text-green-700">{formatCurrency(selectedResult.rebate)}</p>
                   </div>
                   <div className="rounded-lg bg-gray-50 p-4">
-                    <p className="text-sm text-gray-500">Cess (4%)</p>
-                    <p className="text-xl font-bold text-gray-900">{formatCurrency(selectedResult.cess)}</p>
+                    <p className="text-sm text-gray-500">{selectedResult.surcharge > 0 ? "Surcharge + Cess" : "Cess (4%)"}</p>
+                    <p className="text-xl font-bold text-gray-900">{formatCurrency(selectedResult.surcharge + selectedResult.cess)}</p>
                   </div>
                   <div className="rounded-lg bg-ca-darkBlue p-4 text-white">
                     <p className="text-sm text-white/75">Total Tax</p>
@@ -380,6 +439,19 @@ export default function TaxCalculatorPage() {
                         <span className="text-gray-600">Tax After Rebate</span>
                         <span className="font-medium text-gray-900">{formatCurrency(selectedResult.taxAfterRebate)}</span>
                       </div>
+                      {selectedResult.surcharge > 0 && (
+                        <div className="flex justify-between border-b py-2">
+                          <span className="text-gray-600">
+                            Surcharge
+                            {selectedResult.surchargeRelief > 0 && (
+                              <span className="ml-1 text-xs text-green-700">
+                                (after {formatCurrency(selectedResult.surchargeRelief)} marginal relief)
+                              </span>
+                            )}
+                          </span>
+                          <span className="font-medium text-gray-900">{formatCurrency(selectedResult.surcharge)}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -472,9 +544,10 @@ export default function TaxCalculatorPage() {
             </div>
             <div className="border-t bg-blue-50 p-4 text-xs text-gray-600">
               <span className="font-semibold text-gray-700">Disclaimer: </span>
-              This calculator is an estimate for individual taxpayers below 60 years of age. It excludes surcharge,
-              special-rate income, capital gains, agricultural income, and non-salary nuances. For exact tax calculation
-              please contact your tax advisor.
+              This calculator is an estimate for resident individual taxpayers below 60 years of age. It includes
+              surcharge (with marginal relief) and 4% cess on income taxed at normal slab rates. It excludes
+              special-rate income such as capital gains, agricultural income and other special cases. For an exact
+              calculation, please consult your tax advisor.
             </div>
           </div>
         </div>
