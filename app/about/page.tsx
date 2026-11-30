@@ -1,4 +1,5 @@
 import AboutPageContentNew from "@/components/about/AboutPageContentNew"
+import Testimonials from "@/components/Testimonials"
 
 export const metadata = {
   title: "About Us | K Vineeth Reddy & Co LLP",
@@ -7,5 +8,10 @@ export const metadata = {
 }
 
 export default function About() {
-  return <AboutPageContentNew />
+  return (
+    <>
+      <AboutPageContentNew />
+      <Testimonials title="What our clients say about us" subtitle="CLIENT TESTIMONIALS" />
+    </>
+  )
 }
